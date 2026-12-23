@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8">
+<title>Følge gravferd</title>
+<meta name="claude:search" content="Landingsside på norsk for Følge, en enkel gravferdstjeneste med kremasjon uten seremoni. Leseren velger svar på tre spørsmål og ser en plan med pris. Siden viser en rolig fjord ved daggry, og forklarer hva som skjer, regler, støtte og vanlige spørsmål.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="En enkel gravferd med fast pris. Du svarer på tre spørsmål. Vi tar det praktiske.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0c2126);--ink:light-dark(#0f3138,#e9f1ef);--soft:light-dark(#47636a,#a9c0c0);
+--line:light-dark(#cbd9d8,#2b4a50);--deep:light-dark(#0f3f48,#081a1e);--dawn:light-dark(#ffdcc4,#17343a);
+--btn:light-dark(#0f3f48,#ffc59f);--btnink:light-dark(#fff,#10292f);
+--sky1:light-dark(#ffc7a1,#0d2a33);--sky2:light-dark(#ffeadb,#3f5a62);--sun:light-dark(#fffaf0,#ffe3c9);
+--h1:light-dark(#c9bcb8,#2c4851);--h2:light-dark(#8fa3a6,#223e47);--h3:light-dark(#557b82,#18333b);--h4:light-dark(#1f535c,#102b32);
+--sea1:light-dark(#f6cdb2,#36525a);--sea2:light-dark(#4f8189,#0f2c33);--boat:light-dark(#0c2f36,#050f12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset{margin:0;padding:0;border:0}
+h1,h2{font-weight:600;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,56px)}h2{font-size:clamp(29px,3.4vw,42px)}h3{font-size:20px;font-weight:600;line-height:1.3}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #e8743b;outline-offset:3px;border-radius:6px}
+.w{padding-inline:max(5vw,20px)}.w>*{max-width:1160px;margin-inline:auto}
+.band{padding-block:clamp(56px,8vw,104px)}
+.note{background:var(--deep);color:#e9f1ef;font-size:14px;padding-block:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border:0;border-radius:999px;background:var(--btn);color:var(--btnink);font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}
+.hero{background:linear-gradient(var(--sky1),var(--sky2) 72%)}
+.hero .w{padding-top:22px}
+nav{display:flex;align-items:center;gap:28px;font-weight:500}
+.logo{font-size:27px;font-weight:700;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
+nav a:not(.logo){text-decoration:none;padding-block:10px}nav a:not(.logo):hover{text-decoration:underline}
+.pitch{padding-top:clamp(40px,6vw,84px)}
+.pitch p{font-size:clamp(18px,1.6vw,21px);max-width:32em;margin:20px 0 28px}
+.act{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}.act span{font-weight:500}
+.hero svg{display:block;width:100%;height:clamp(250px,33vw,470px);margin-top:-10px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:44px}
+.steps h3{padding-top:18px;border-top:2px solid var(--ink);margin-bottom:8px}.steps p,.soft{color:var(--soft)}
+.plan{background:var(--dawn)}
+.pg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);margin-top:40px;align-items:start}
+fieldset+fieldset{margin-top:32px}legend{font-size:20px;font-weight:600;padding:0;margin-bottom:12px}
+.o{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:56px;padding:12px 18px;background:var(--bg);border:2px solid transparent;border-radius:14px;cursor:pointer}
+.o+.o{margin-top:8px}.o:has(:checked){border-color:var(--ink)}.o input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
+.o b{font-weight:500;white-space:nowrap;color:var(--soft)}
+.sum{background:var(--deep);color:#e9f1ef;border-radius:22px;padding:clamp(22px,3vw,34px);position:sticky;top:20px}
+.sum output{display:block;font-size:clamp(42px,5vw,58px);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin:4px 0 18px;font-variant-numeric:tabular-nums}
+.sum ul{list-style:none;margin-bottom:20px}.sum li{padding:11px 0;border-top:1px solid #ffffff2e}
+.sum p{font-size:15px;color:#bdd0cf}.sum .btn{width:100%;background:#ffc59f;color:#10292f;margin-top:20px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,88px)}
+.two ul{list-style:none;margin-top:24px}.two li{padding:13px 0;border-top:1px solid var(--line)}
+.home{background:var(--deep);color:#e9f1ef}.home .two{align-items:center}.home p+p{margin-top:14px}.home a{white-space:nowrap}
+.big{font-size:clamp(46px,7vw,84px);font-weight:600;letter-spacing:-.03em;line-height:1}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,88px);margin-top:40px}.nums p{margin-top:12px;max-width:32em}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-size:19px;font-weight:600;padding:18px 40px 18px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:26px;font-weight:400}
+details[open] summary::after{content:"–"}details p{padding:0 40px 22px 0;max-width:44em;color:var(--soft)}
+.faq{margin-top:34px}
+footer{background:var(--dawn);padding-block:52px}
+.f{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:start}.f>div{flex:1 1 260px}.f ul{list-style:none}.f li a{display:inline-block;padding:9px 0}
+.f p{margin-top:8px;max-width:30em}
+@media(max-width:800px){.steps,.pg,.two,.nums{grid-template-columns:minmax(0,1fr)}.sum{position:static}nav a:not(.logo){display:none}.steps{gap:26px}.act .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="note w"><p>Utkast. Tjenesten er ikke åpnet ennå, og alle priser er forslag.</p></div>
+<header class="hero" id="topp">
+<div class="w"><nav aria-label="Hovedmeny"><a class="logo" href="#topp">Følge</a><a href="#slik">Slik fungerer det</a><a href="#plan">Pris</a><a href="#sporsmal">Spørsmål</a></nav>
+<div class="pitch"><h1>En enkel gravferd.<br>Vi tar det praktiske.</h1>
+<p>Kremasjon uten seremoni, til fast pris. Du får én kontaktperson som følger deg fra første samtale til urnen er på plass.</p>
+<div class="act"><a class="btn" href="#plan">Se plan og pris</a><span>Fra 14 900 kr</span></div></div></div>
+<svg viewBox="0 0 1440 470" preserveAspectRatio="xMidYMax slice" role="img" aria-label="En robåt på en stille fjord ved daggry. To fugler flyr sammen over fjellene.">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sea1)"/><stop offset="1" stop-color="var(--sea2)"/></linearGradient></defs>
+<circle cx="905" cy="172" r="62" fill="var(--sun)"/>
+<path fill="var(--h1)" d="M0 178C90 150 150 92 236 96C320 100 370 168 470 172C560 176 610 118 700 126C790 134 830 196 930 200C1030 202 1080 116 1180 104C1290 92 1360 150 1440 158V280H0Z"/>
+<path fill="var(--h2)" d="M0 150C70 128 130 140 210 178C300 220 400 218 520 238C600 250 660 262 720 268H1440V118C1360 122 1300 166 1220 196C1130 228 1040 232 960 268H0Z"/>
+<path fill="var(--h3)" d="M0 196C80 190 160 214 240 236C310 254 380 262 450 272H0ZM1440 176C1370 184 1310 214 1240 238C1180 256 1130 264 1080 272H1440Z"/>
+<rect y="268" width="1440" height="202" fill="url(#s)"/>
+<g fill="var(--sun)" opacity=".75"><rect x="838" y="280" width="134" height="5" rx="2.5"/><rect x="862" y="297" width="96" height="5" rx="2.5"/><rect x="846" y="318" width="112" height="6" rx="3"/><rect x="884" y="342" width="62" height="6" rx="3"/><rect x="866" y="370" width="84" height="7" rx="3.5"/></g>
+<g fill="none" stroke="var(--boat)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M716 82q17-17 30 2q15-17 32-6"/><path d="M660 112q13-13 23 2q12-13 25-5"/></g>
+<ellipse cx="672" cy="367" rx="112" ry="9" fill="var(--boat)" opacity=".28"/>
+<path fill="var(--boat)" d="M562 322C600 334 736 334 784 316C776 344 758 364 734 366H612C586 364 570 344 562 322Z"/>
+<path fill="none" stroke="var(--sky2)" stroke-width="3" opacity=".7" d="M563 322C600 335 736 335 783 317"/>
+<path stroke="var(--boat)" stroke-width="5" stroke-linecap="round" d="M690 326L812 372M640 328L540 372"/>
+<path fill="var(--h4)" d="M0 392C90 372 170 380 250 412C300 432 350 452 380 470H0ZM1440 372C1340 372 1270 398 1200 426C1160 442 1120 458 1096 470H1440Z"/>
+</svg></header>
+<main>
+<section class="w band" id="slik"><h2>Slik fungerer det</h2>
+<ol class="steps"><li><h3>Du tar kontakt</h3><p>Vi snakker sammen på telefon eller skriver. Du trenger ikke å ha bestemt noe på forhånd.</p></li>
+<li><h3>Du godkjenner planen</h3><p>Du får planen og hele prisen skriftlig. Ingenting starter før du sier ja.</p></li>
+<li><h3>Vi gjør jobben</h3><p>Vi ordner transport, stell, kiste og kremasjon. Du får en melding når hvert steg er ferdig.</p></li></ol></section>
+<section class="w band plan" id="plan"><h2>Tre spørsmål gir deg plan og pris</h2>
+<div class="pg"><form id="form">
+<fieldset><legend>Hvor er den som er død?</legend>
+<label class="o"><input type="radio" name="sted" id="sted-inst" value="0" checked>På sykehus eller sykehjem<b>Inkludert</b></label>
+<label class="o"><input type="radio" name="sted" id="sted-hjem" value="2900">Hjemme<b>+ 2 900 kr</b></label></fieldset>
+<fieldset><legend>Vil dere møtes for å ta farvel?</legend>
+<label class="o"><input type="radio" name="farvel" id="farvel-nei" value="0" checked>Nei, eller vi ordner det selv<b>Inkludert</b></label>
+<label class="o"><input type="radio" name="farvel" id="farvel-ja" value="4900">Ja, en liten samling med urnen<b>+ 4 900 kr</b></label></fieldset>
+<fieldset><legend>Hvor skal asken være?</legend>
+<label class="o"><input type="radio" name="aske" id="aske-vet" value="0" checked>Vi bestemmer det senere<b>Inkludert</b></label>
+<label class="o"><input type="radio" name="aske" id="aske-grav" value="0">I en grav eller minnelund<b>Inkludert</b></label>
+<label class="o"><input type="radio" name="aske" id="aske-spre" value="0">Spredt i naturen<b>Inkludert</b></label></fieldset></form>
+<aside class="sum" aria-live="polite"><h3>Din plan</h3><output id="pris">14 900 kr</output><ul id="liste"></ul>
+<p>Avgifter til kommunen, for eksempel for kremasjon eller grav, kommer i tillegg. De er ulike fra sted til sted. Du får beløpet før du sier ja.</p>
+<button class="btn" id="kopi" type="button">Kopier planen</button></aside></div></section>
+<section class="w band"><div class="two"><div><h2>Dette gjør vi</h2><ul><li>Henter og transporterer den døde</li><li>Steller den døde og legger ham eller henne i en enkel kiste</li><li>Sender papirene til kommunen</li><li>Bestiller kremasjonen</li><li>Hjelper deg å søke Nav om støtte</li><li>Avtaler hva som skal skje med urnen</li></ul></div>
+<div><h2>Dette gjør du</h2><ul><li>Velger det som passer for dere</li><li>Signerer kravet om kremasjon</li><li>Sier fra til familie og venner</li><li>Bestemmer hvor asken skal være, innen seks måneder</li></ul></div></div></section>
+<section class="w band home"><div class="two"><h2>Har noen dødd hjemme nå?</h2><div><p>Ring en lege først. Legen må bekrefte dødsfallet før noen kan flytte den døde.</p><p>Var dødsfallet ventet, ring fastlegen eller legevakten på <a href="tel:116117">116 117</a>. Var det uventet, ring <a href="tel:113">113</a>.</p><p>Etter det har du tid. Du trenger ikke å velge noe samme dag.</p></div></div></section>
+<section class="w band"><h2>Nav kan dekke noe av kostnaden</h2><div class="nums"><div><div class="big">30 898 kr</div><p class="soft">er det meste du kan få i gravferdsstønad for dødsfall i 2026. For voksne trekker Nav fra formue og forsikring. Du må søke innen seks måneder.</p></div><div><div class="big">20 km</div><p class="soft">er hovedgrensen for støtte til transport. Er veien lengre, kan Nav dekke utgiftene over en egenandel på 3 090 kr.</p></div></div></section>
+<section class="w band" id="sporsmal" style="padding-top:0"><h2>Vanlige spørsmål</h2><div class="faq">
+<details open><summary>Må vi ha en seremoni?</summary><p>Nei. Loven krever gravlegging eller kremasjon, men ikke en seremoni. Dere kan møtes hjemme, på et sted dere er glade i, eller ikke i det hele tatt.</p></details>
+<details><summary>Hvor raskt må vi bestemme oss?</summary><p>Kremasjonen skal skje senest 10 virkedager etter dødsfallet. Du kan bruke mer tid på å velge hva som skal skje med asken. Urnen må normalt være på plass innen seks måneder.</p></details>
+<details><summary>Kan vi ta med urnen hjem?</summary><p>Nei, ikke for å ha den hjemme. I Norge skal asken gravlegges eller spres. Krematoriet passer på urnen til det skjer.</p></details>
+<details><summary>Kan vi spre asken i naturen?</summary><p>Ja, med tillatelse fra Statsforvalteren. Du må vise at den døde ønsket det. Sjø, elv og fjell kan være mulig, men ikke nær bebyggelse eller populære turområder. Navnet kan da ikke stå på en gravstein. Vi hjelper deg med søknaden.</p></details>
+<details><summary>Hvem bestemmer over gravferden?</summary><p>Den som den døde har valgt skriftlig. Finnes det ikke et slikt dokument, følger loven en fast rekkefølge blant de nærmeste. Blir dere uenige, avgjør kommunen.</p></details>
+<details><summary>Hva om vi ønsker en kirkelig eller tradisjonell begravelse?</summary><p>Da er et vanlig begravelsesbyrå et bedre valg. Følge er laget for dem som ønsker det enkelt.</p></details></div></section>
+</main>
+<footer class="w"><div class="f"><div><a class="logo" href="#topp">Følge</a><p>Enkel gravferd med fast pris.</p></div><div><h3>Kontakt</h3><p>Telefon og e-post kommer når tjenesten åpner.</p></div><div><ul><li><a href="#slik">Slik fungerer det</a></li><li><a href="#plan">Plan og pris</a></li><li><a href="#sporsmal">Vanlige spørsmål</a></li></ul></div></div></footer>
+<script>{
+const $=i=>document.getElementById(i),form=$('form'),kopi=$('kopi');
+const T={'sted-inst':'Henting på sykehus eller sykehjem','sted-hjem':'Henting hjemme','farvel-nei':'Ingen samling fra oss','farvel-ja':'En liten samling med urnen','aske-vet':'Hjelp til å velge sted for asken senere','aske-grav':'Urnen settes i grav eller minnelund','aske-spre':'Hjelp med søknad om å spre asken'};
+let tekst='';
+const vis=()=>{const v=[...form.querySelectorAll(':checked')],sum=14900+v.reduce((a,e)=>a+ +e.value,0);
+const p=String(sum).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+' kr',l=['Kiste, stell, transport og papirer','Kremasjon uten seremoni',...v.map(e=>T[e.id])];
+$('pris').textContent=p;$('liste').innerHTML=l.map(x=>`<li>${x}</li>`).join('');
+tekst=`Plan fra Følge (forslag)\n${l.map(x=>'- '+x).join('\n')}\nPris: ${p}\nAvgifter til kommunen kommer i tillegg.`;kopi.textContent='Kopier planen'};
+form.addEventListener('change',vis);form.addEventListener('submit',e=>e.preventDefault());
+kopi.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(tekst);kopi.textContent='Planen er kopiert'}catch{kopi.textContent='Kunne ikke kopiere'}});
+const h=window.claude?.hot;h?.snapshot?.(()=>({v:[...form.querySelectorAll(':checked')].map(e=>e.id)}));
+const start=d=>{d?.v?.forEach(i=>{const e=$(i);if(e)e.checked=true});vis()};
+h?.ready?h.ready(start):start(h?.data);vis();
+}</script></body></html>
